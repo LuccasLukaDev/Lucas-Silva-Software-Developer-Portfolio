@@ -58,6 +58,8 @@ const translations = {
     "stack.modeling": "Modelagem",
     "stack.cloud": "Cloud Computing",
     "stack.arch": "Arquitetura de Sistemas",
+    "stack.hint": "Arraste para girar",
+    "stack.pick": "Passe o mouse em uma tecnologia",
 
     "projects.eyebrow": "// projetos",
     "projects.title": "Coisas que eu construí",
@@ -74,6 +76,9 @@ const translations = {
     "projects.p4.title": "Painel de Censo — Prefeitura de SJC",
     "projects.p4.desc": "Painel interativo comparando dados populacionais por região entre o Censo 2010 e 2022, com filtros por região e visualização em gráficos.",
     "projects.p4.pill": "Dados Públicos",
+    "projects.p5.tag": "Web · Full Stack",
+    "projects.p5.title": "Janos — Gestão e Gamificação de Motoristas",
+    "projects.p5.desc": "Plataforma web para controlar a disponibilidade de motoristas agregados: busca e filtros em tempo real, painel de motoristas em rota, avaliações de frete e ranking mensal de rentabilidade. Projeto da FATEC-SJC.",
 
     "contact.eyebrow": "// contato",
     "contact.title": "Vamos construir algo juntos?",
@@ -142,6 +147,8 @@ const translations = {
     "stack.modeling": "Data Modeling",
     "stack.cloud": "Cloud Computing",
     "stack.arch": "System Architecture",
+    "stack.hint": "Drag to rotate",
+    "stack.pick": "Hover a technology",
 
     "projects.eyebrow": "// projects",
     "projects.title": "Things I've built",
@@ -158,6 +165,9 @@ const translations = {
     "projects.p4.title": "Census Dashboard — São José dos Campos City Hall",
     "projects.p4.desc": "Interactive dashboard comparing population data by region between the 2010 and 2022 Census, with region filters and chart-based visualization.",
     "projects.p4.pill": "Public Data",
+    "projects.p5.tag": "Web · Full Stack",
+    "projects.p5.title": "Janos — Driver Management & Gamification",
+    "projects.p5.desc": "Web platform to manage the availability of freelance drivers: real-time search and filters, an on-route drivers panel, freight ratings and a monthly profitability ranking. A FATEC-SJC project.",
 
     "contact.eyebrow": "// contact",
     "contact.title": "Let's build something together?",

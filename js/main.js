@@ -20,18 +20,22 @@
   const langOpts = langToggle.querySelectorAll('.lang-toggle__opt');
   let currentLang = localStorage.getItem('lang') || (navigator.language.startsWith('pt') ? 'pt' : 'en');
 
+  function translateAll(){
+    const dict = translations[currentLang] || translations.en;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if(dict[key] !== undefined){
+        el.innerHTML = dict[key];
+      }
+    });
+  }
+
   function applyLang(lang){
     currentLang = lang;
     localStorage.setItem('lang', lang);
     html.lang = lang === 'pt' ? 'pt-BR' : 'en';
 
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      const dict = translations[lang] || translations.en;
-      if(dict[key] !== undefined){
-        el.innerHTML = dict[key];
-      }
-    });
+    translateAll();
 
     langOpts.forEach(opt => {
       opt.classList.toggle('active', opt.dataset.lang === lang);
@@ -66,6 +70,7 @@
   }
 
   /* ---------------- INIT LANG (also triggers first typing) ---------------- */
+  window.__applyLang = translateAll; // usado pelo carrossel ao recriar cópias dos cards
   applyLang(currentLang);
 
   /* ---------------- MOBILE MENU ---------------- */
