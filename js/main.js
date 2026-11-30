@@ -42,6 +42,7 @@
     });
 
     startTyping();
+    if (window.__refreshProjectModal) window.__refreshProjectModal();
   }
 
   langToggle.addEventListener('click', () => {

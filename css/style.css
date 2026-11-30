@@ -507,6 +507,8 @@ html[data-theme="light"] .icon--moon{ display:block; }
   margin-top:auto; padding-top:.95rem; width:100%; border-top:1px solid var(--border);
   font-size:.84rem; font-weight:600; color:var(--indigo);
   display:inline-flex; align-items:center; gap:.3rem; transition:color .2s ease, gap .2s ease;
+  background:none; border-left:none; border-right:none; border-bottom:none;
+  cursor:pointer; text-align:left; font-family:inherit;
 }
 .project-card__link:hover{ color:var(--sky); gap:.55rem; }
 
@@ -550,4 +552,302 @@ html[data-theme="light"] .icon--moon{ display:block; }
   }
   .nav__links.open{ transform:translateY(0); opacity:1; pointer-events:auto; }
   .burger{ display:flex; }
+}
+
+/* =========================================================
+   PROJECT MODAL
+   ========================================================= */
+.modal-backdrop{
+  position:fixed; inset:0; z-index:1000;
+  display:flex; align-items:center; justify-content:center;
+  padding:clamp(1rem, 4vw, 2.5rem);
+  background:rgba(7,9,15,.72);
+  backdrop-filter:blur(12px) saturate(1.2);
+  -webkit-backdrop-filter:blur(12px) saturate(1.2);
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .38s cubic-bezier(.22,1,.36,1), visibility .38s;
+}
+.modal-backdrop.is-open{
+  opacity:1; visibility:visible; pointer-events:auto;
+}
+html[data-theme="light"] .modal-backdrop{
+  background:rgba(243,245,251,.78);
+}
+
+.modal{
+  position:relative; width:min(720px, 100%);
+  max-height:min(88vh, 820px);
+  display:flex; flex-direction:column;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:calc(var(--radius) + 4px);
+  box-shadow:var(--shadow), 0 0 0 1px color-mix(in srgb, var(--indigo) 18%, transparent);
+  overflow:hidden;
+  transform:translateY(28px) scale(.96);
+  opacity:0;
+  transition:transform .42s cubic-bezier(.22,1,.36,1), opacity .38s cubic-bezier(.22,1,.36,1);
+}
+.modal-backdrop.is-open .modal{
+  transform:translateY(0) scale(1);
+  opacity:1;
+}
+.modal-backdrop.is-closing .modal{
+  transform:translateY(16px) scale(.97);
+  opacity:0;
+  transition-duration:.28s;
+}
+.modal-backdrop.is-closing{
+  opacity:0;
+  transition-duration:.28s;
+}
+
+.modal__accent{
+  position:absolute; top:0; left:0; right:0; height:3px;
+  background:var(--grad); z-index:2;
+}
+
+.modal__header{
+  display:flex; align-items:flex-start; gap:1rem;
+  padding:1.35rem 1.5rem 1.1rem;
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.modal__header-text{ flex:1; min-width:0; }
+.modal__tag{
+  display:inline-block; margin-bottom:.55rem; padding:.2rem .55rem; border-radius:999px;
+  font-family:var(--font-mono); font-size:.64rem; letter-spacing:.02em; color:var(--sky);
+  background:color-mix(in srgb, var(--sky) 11%, transparent);
+  border:1px solid color-mix(in srgb, var(--sky) 28%, transparent);
+}
+.modal__title{
+  font-family:var(--font-display); font-size:1.25rem; line-height:1.25;
+  letter-spacing:-0.02em; margin:0;
+}
+.modal__close{
+  flex-shrink:0; width:38px; height:38px; border-radius:12px;
+  border:1px solid var(--border); background:var(--surface-2);
+  color:var(--text-muted); cursor:pointer;
+  display:grid; place-items:center;
+  transition:background .2s, color .2s, border-color .2s, transform .2s;
+}
+.modal__close:hover{
+  background:color-mix(in srgb, var(--indigo) 14%, transparent);
+  border-color:var(--indigo); color:var(--text);
+  transform:rotate(90deg);
+}
+.modal__close:focus-visible{ outline:2px solid var(--sky); outline-offset:2px; }
+
+.modal__body{
+  padding:1.35rem 1.5rem 1.6rem;
+  overflow-y:auto; overscroll-behavior:contain;
+  flex:1;
+  scrollbar-width:thin;
+  scrollbar-color:color-mix(in srgb, var(--indigo) 40%, transparent) transparent;
+}
+.modal__body::-webkit-scrollbar{ width:6px; }
+.modal__body::-webkit-scrollbar-thumb{
+  background:color-mix(in srgb, var(--indigo) 40%, transparent);
+  border-radius:99px;
+}
+
+.modal__section{
+  margin-bottom:1.35rem;
+}
+.modal__section:last-of-type{ margin-bottom:1.5rem; }
+.modal__section-label{
+  display:flex; align-items:center; gap:.5rem;
+  font-family:var(--font-mono); font-size:.68rem; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--sky); margin-bottom:.45rem;
+}
+.modal__section-label::before{
+  content:""; width:8px; height:8px; border-radius:2px;
+  background:var(--grad); flex-shrink:0;
+}
+.modal__section p{
+  color:var(--text-muted); font-size:.9rem; line-height:1.65; margin:0;
+}
+
+.modal__skill-panel--full{ margin-bottom:1rem; }
+
+.modal__skill-panel{
+  position:relative;
+  padding:1rem 1.05rem 1.1rem;
+  border-radius:calc(var(--radius-sm) + 4px);
+  border:1px solid var(--border);
+  background:var(--surface-2);
+  overflow:hidden;
+}
+.modal__skill-panel--hard{
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--sky) 7%, transparent), transparent 55%),
+    var(--surface-2);
+  border-color:color-mix(in srgb, var(--sky) 22%, var(--border));
+}
+.modal__skill-panel--soft{
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--indigo) 10%, transparent), transparent 55%),
+    var(--surface-2);
+  border-color:color-mix(in srgb, var(--indigo) 28%, var(--border));
+}
+.modal__skill-panel-head{
+  display:flex; align-items:flex-start; gap:.65rem;
+  margin-bottom:.85rem;
+}
+.modal__skill-icon{
+  flex-shrink:0; width:34px; height:34px; border-radius:10px;
+  display:grid; place-items:center;
+  background:color-mix(in srgb, var(--surface) 70%, transparent);
+  border:1px solid var(--border);
+  color:var(--sky);
+}
+.modal__skill-panel--soft .modal__skill-icon{
+  color:var(--indigo);
+  border-color:color-mix(in srgb, var(--indigo) 30%, var(--border));
+  background:color-mix(in srgb, var(--indigo) 12%, transparent);
+}
+.modal__skill-panel .modal__section-label{
+  margin-bottom:.15rem;
+}
+.modal__skill-panel-hint{
+  margin:0; font-size:.72rem; line-height:1.4; color:var(--text-muted);
+}
+.modal__skill-list{
+  display:flex; flex-wrap:wrap; gap:.4rem;
+}
+.modal__skill-pill{
+  font-size:.72rem; padding:.32rem .65rem; border-radius:999px;
+  background:color-mix(in srgb, var(--surface) 80%, transparent);
+  border:1px solid var(--border);
+  color:var(--text); font-weight:500;
+  font-family:var(--font-mono); letter-spacing:.01em;
+  transition:border-color .2s, color .2s, transform .2s;
+}
+.modal__skill-panel--hard .modal__skill-pill:hover{
+  border-color:var(--sky); color:var(--sky); transform:translateY(-1px);
+}
+
+/* Soft skills as growth narrative cards */
+.modal__soft-list{
+  display:flex; flex-direction:column; gap:.65rem;
+}
+.modal__soft-item{
+  padding:.7rem .8rem;
+  border-radius:12px;
+  background:color-mix(in srgb, var(--surface) 75%, transparent);
+  border:1px solid color-mix(in srgb, var(--indigo) 18%, var(--border));
+  transition:border-color .2s, transform .2s, box-shadow .2s;
+}
+.modal__soft-item:hover{
+  border-color:color-mix(in srgb, var(--indigo) 45%, transparent);
+  transform:translateY(-1px);
+  box-shadow:0 8px 20px -14px var(--glow-1);
+}
+.modal__soft-item-title{
+  display:flex; align-items:center; gap:.4rem;
+  font-size:.8rem; font-weight:600; color:var(--text);
+  margin-bottom:.28rem; font-family:var(--font-display);
+  letter-spacing:-0.01em;
+}
+.modal__soft-item-title::before{
+  content:""; width:6px; height:6px; border-radius:50%;
+  background:var(--grad); flex-shrink:0;
+}
+.modal__soft-item-desc{
+  margin:0; font-size:.78rem; line-height:1.55; color:var(--text-muted);
+}
+
+.modal__skill-panel--full{ margin-bottom:1rem; }
+.modal__skill-panel--full:last-of-type{ margin-bottom:0; }
+
+/* Mini globe inside project modal */
+.globe--modal{
+  max-width:none; margin:0 0 1rem;
+}
+.globe__stage--modal{
+  height: clamp(200px, 32vw, 260px);
+  border-radius:14px;
+  background:
+    radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--sky) 10%, transparent), transparent 60%),
+    var(--surface);
+  border:1px solid var(--border);
+}
+.globe__hint--sm{
+  font-size:.68rem; bottom:.55rem; opacity:.7;
+}
+.globe__info--modal{
+  min-height:1.4em; margin:.45rem 0 0; font-size:.78rem;
+  text-align:center; color:var(--text-muted);
+}
+.globe__info--modal strong{ color:var(--text); font-weight:600; }
+
+/* Technical growth points under hard skills globe */
+.modal__tech-points{
+  display:flex; flex-direction:column; gap:.65rem;
+  margin-top:.15rem;
+}
+.modal__tech-point{
+  padding:.7rem .8rem;
+  border-radius:12px;
+  background:color-mix(in srgb, var(--surface) 75%, transparent);
+  border:1px solid color-mix(in srgb, var(--sky) 18%, var(--border));
+  transition:border-color .2s, transform .2s, box-shadow .2s;
+}
+.modal__tech-point:hover{
+  border-color:color-mix(in srgb, var(--sky) 45%, transparent);
+  transform:translateY(-1px);
+  box-shadow:0 8px 20px -14px var(--glow-2);
+}
+.modal__tech-point-title{
+  display:flex; align-items:center; gap:.4rem;
+  font-size:.8rem; font-weight:600; color:var(--text);
+  margin-bottom:.28rem; font-family:var(--font-display);
+  letter-spacing:-0.01em;
+}
+.modal__tech-point-title::before{
+  content:""; width:6px; height:6px; border-radius:50%;
+  background:linear-gradient(120deg, var(--sky), #34d399); flex-shrink:0;
+}
+.modal__tech-point-desc{
+  margin:0; font-size:.78rem; line-height:1.55; color:var(--text-muted);
+}
+
+.modal__techs{
+  padding-top:1.1rem; border-top:1px solid var(--border);
+}
+.modal__techs-label{
+  font-family:var(--font-mono); font-size:.66rem; letter-spacing:.05em;
+  text-transform:uppercase; color:var(--text-muted); margin-bottom:.55rem;
+}
+.modal__tech-list{
+  display:flex; flex-wrap:wrap; gap:.4rem;
+}
+.modal__tech-list .pill--sm{
+  font-size:.72rem; padding:.3rem .65rem;
+}
+
+.modal__footer{
+  display:flex; flex-wrap:wrap; gap:.75rem; align-items:center;
+  padding:1rem 1.5rem 1.25rem;
+  border-top:1px solid var(--border);
+  background:color-mix(in srgb, var(--surface-2) 55%, transparent);
+  flex-shrink:0;
+}
+.modal__link{
+  display:inline-flex; align-items:center; gap:.4rem;
+  font-size:.86rem; font-weight:600; color:var(--indigo);
+  padding:.55rem 1rem; border-radius:999px;
+  border:1px solid color-mix(in srgb, var(--indigo) 40%, transparent);
+  background:color-mix(in srgb, var(--indigo) 10%, transparent);
+  transition:background .2s, color .2s, gap .2s, border-color .2s;
+}
+.modal__link:hover{
+  background:var(--grad); color:#fff; border-color:transparent; gap:.55rem;
+}
+.modal__link svg{ width:15px; height:15px; }
+
+body.modal-open{ overflow:hidden; }
+
+@media (prefers-reduced-motion: reduce){
+  .modal-backdrop, .modal{ transition:none; }
+  .modal-backdrop.is-open .modal{ transform:none; }
 }
