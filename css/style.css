@@ -771,12 +771,29 @@ html[data-theme="light"] .modal-backdrop{
     var(--surface);
   border:1px solid var(--border);
 }
-.globe__hint--sm{
-  font-size:.68rem; bottom:.55rem; opacity:.7;
+.globe__hint--modal{
+  position:static;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:.4rem;
+  margin:.55rem 0 .15rem;
+  font-size:.68rem;
+  opacity:.75;
+  animation:none; /* sem piscar no modal — evita distração */
 }
 .globe__info--modal{
-  min-height:1.4em; margin:.45rem 0 0; font-size:.78rem;
+  min-height:1.4em; margin:.25rem 0 0; font-size:.78rem;
   text-align:center; color:var(--text-muted);
+}
+@media (max-width: 560px){
+  .globe__stage--modal{
+    height: clamp(180px, 48vw, 230px);
+  }
+  .globe__hint--modal{
+    margin-top:.7rem;
+    margin-bottom:.25rem;
+  }
 }
 .globe__info--modal strong{ color:var(--text); font-weight:600; }
 
