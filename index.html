@@ -15,6 +15,25 @@
 </head>
 <body>
 
+<!-- ===== LOADER ===== -->
+<div class="page-loader" id="pageLoader" aria-hidden="false">
+  <div class="page-loader__inner">
+    <div class="page-loader__terminal">
+      <div class="page-loader__bar">
+        <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+        <span class="page-loader__title">lucas@portfolio</span>
+      </div>
+      <div class="page-loader__body">
+        <p><span class="prompt">$</span> <span class="cmd" id="loaderCmd">boot --portfolio</span></p>
+        <p class="out" id="loaderOut"></p>
+        <div class="page-loader__progress"><div class="page-loader__bar-fill" id="loaderBar"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
 <!-- ambient background -->
 <div class="bg-scene" aria-hidden="true">
   <svg class="bg-grid" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -98,162 +117,6 @@
       </div>
 
       <div class="hero__scroll" data-i18n="hero.scroll">role para explorar ↓</div>
-    </div>
-  </section>
-
-  <!-- ===== ABOUT ===== -->
-  <section class="section" id="about">
-    <div class="section__head" data-reveal>
-      <span class="eyebrow" data-i18n="about.eyebrow">// sobre</span>
-      <h2 data-i18n="about.title">De onde eu vim</h2>
-    </div>
-
-    <div class="about__grid">
-      <div class="about__text" data-reveal>
-        <p data-i18n="about.p1">
-          Sempre fui fascinado pela tecnologia e pelo impacto que ela pode causar na vida das pessoas. Essa curiosidade me levou a cursar o Técnico em Desenvolvimento de Sistemas na ETEC, onde dei meus primeiros passos no mundo da programação e construí uma base sólida em desenvolvimento de software.
-        </p>
-        <p data-i18n="about.p2">
-          Durante os estudos, desenvolvi conhecimento em lógica de programação, estruturas de dados, banco de dados, desenvolvimento web e programação orientada a objetos — trabalhando com HTML, CSS, JavaScript, PHP, MySQL, React Native e C#.
-        </p>
-        <p data-i18n="about.p3">
-          Hoje, sigo minha jornada como estudante de Desenvolvimento de Software na FATEC, explorando Java, Kotlin, Python, TypeScript, Docker e Git — além de arquitetura de sistemas, UX/UI, desenvolvimento mobile e computação em nuvem.
-        </p>
-        <p class="about__highlight" data-i18n="about.p4">
-          Sou apaixonado por aprender, resolver problemas e construir software que faça diferença de verdade.
-        </p>
-      </div>
-
-      <div class="about__cards" data-reveal>
-        <div class="stat-card">
-          <span class="stat-card__num">04</span>
-          <span class="stat-card__label" data-i18n="about.card1">Instituições de ensino</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-card__num">10+</span>
-          <span class="stat-card__label" data-i18n="about.card2">Tecnologias em uso</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-card__num">FS</span>
-          <span class="stat-card__label" data-i18n="about.card3">Full Stack em formação</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== JOURNEY ===== -->
-  <section class="section" id="journey">
-    <div class="section__head" data-reveal>
-      <span class="eyebrow" data-i18n="journey.eyebrow">// jornada</span>
-      <h2 data-i18n="journey.title">Minha trilha até aqui</h2>
-    </div>
-
-    <div class="timeline">
-      <svg class="timeline__line" viewBox="0 0 4 720" preserveAspectRatio="none">
-        <line x1="2" y1="0" x2="2" y2="720" />
-      </svg>
-
-      <div class="timeline__item" data-reveal>
-        <div class="timeline__node">01</div>
-        <div class="timeline__card">
-          <span class="timeline__tag" data-i18n="journey.item0.tag">Concluído</span>
-          <h3 data-i18n="journey.item0.title">Inglês &amp; Informática</h3>
-          <p class="timeline__org">Microcamp</p>
-          <p data-i18n="journey.item0.desc">Formação em inglês e informática que abriu caminho para a programação e para a fluência técnica em inglês.</p>
-        </div>
-      </div>
-
-      <div class="timeline__item" data-reveal>
-        <div class="timeline__node">02</div>
-        <div class="timeline__card">
-          <span class="timeline__tag" data-i18n="journey.item1.tag">Concluído</span>
-          <h3 data-i18n="journey.item1.title">Técnico em Desenvolvimento de Sistemas</h3>
-          <p class="timeline__org">ETEC</p>
-          <p data-i18n="journey.item1.desc">Primeiros passos na programação: lógica, estruturas de dados, banco de dados e desenvolvimento web e mobile com HTML, CSS, JS, PHP, MySQL, React Native e C#.</p>
-        </div>
-      </div>
-
-      <div class="timeline__item" data-reveal>
-        <div class="timeline__node">03</div>
-        <div class="timeline__card">
-          <span class="timeline__tag" data-i18n="journey.item3.tag">Concluído</span>
-          <h3 data-i18n="journey.item3.title">Análise e Desenvolvimento de Sistemas</h3>
-          <p class="timeline__org">UNIP</p>
-          <p data-i18n="journey.item3.desc">Formação superior tecnológica com foco em análise de sistemas, aprofundando fundamentos de engenharia de software.</p>
-        </div>
-      </div>
-
-      <div class="timeline__item" data-reveal>
-        <div class="timeline__node">04</div>
-        <div class="timeline__card">
-          <span class="timeline__tag timeline__tag--active" data-i18n="journey.item2.tag">Em andamento</span>
-          <h3 data-i18n="journey.item2.title">Desenvolvimento de Software Multiplataforma</h3>
-          <p class="timeline__org">FATEC São José dos Campos</p>
-          <p data-i18n="journey.item2.desc">Aprofundando engenharia de software, arquitetura de sistemas, UX/UI, mobile e cloud — com Java, Kotlin, Python, TypeScript, Docker e Git.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== LANGUAGES ===== -->
-  <section class="section" id="languages">
-    <div class="section__head" data-reveal>
-      <span class="eyebrow" data-i18n="languages.eyebrow">// idiomas</span>
-      <h2 data-i18n="languages.title">Idiomas</h2>
-    </div>
-
-    <div class="lang-grid">
-      <div class="lang-card" data-reveal>
-        <div class="lang-card__top">
-          <span class="lang-card__name">Português</span>
-          <span class="lang-card__level" data-i18n="languages.pt.level">Nativo</span>
-        </div>
-        <div class="lang-card__bar"><span style="width:100%"></span></div>
-      </div>
-
-      <div class="lang-card" data-reveal>
-        <div class="lang-card__top">
-          <span class="lang-card__name">English</span>
-          <span class="lang-card__level" data-i18n="languages.en.level">Avançado / Fluente</span>
-        </div>
-        <div class="lang-card__bar"><span style="width:92%"></span></div>
-        <div class="lang-card__cert">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6.5v5c0 4.5 3.4 7.6 8 9 4.6-1.4 8-4.5 8-9v-5L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
-          <span data-i18n="languages.en.cert">Certificado TOEIC — pontuação geral 895</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== STACK (signature layered visualization) ===== -->
-  <section class="section" id="stack">
-    <div class="section__head" data-reveal>
-      <span class="eyebrow" data-i18n="stack.eyebrow">// stack</span>
-      <h2 data-i18n="stack.title">Construído em camadas</h2>
-      <p class="section__sub" data-i18n="stack.subtitle">Como um sistema full stack: cada camada apoia a próxima.</p>
-    </div>
-
-    <div class="globe" id="techGlobe" data-reveal>
-      <div class="globe__legend" role="group" aria-label="Camadas da stack">
-        <button type="button" class="globe__chip" data-layer="4"><i></i><b>04</b><span data-i18n="stack.layer4">Interface &amp; Experiência</span></button>
-        <button type="button" class="globe__chip" data-layer="3"><i></i><b>03</b><span data-i18n="stack.layer3">Lógica &amp; Backend</span></button>
-        <button type="button" class="globe__chip" data-layer="2"><i></i><b>02</b><span data-i18n="stack.layer2">Dados</span></button>
-        <button type="button" class="globe__chip" data-layer="1"><i></i><b>01</b><span data-i18n="stack.layer1">Fundação &amp; Infra</span></button>
-      </div>
-
-      <div class="globe__stage">
-        <canvas class="globe__canvas" aria-label="Globo 3D interativo com as tecnologias que eu uso. Arraste para girar."></canvas>
-        <span class="globe__hint"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg><span data-i18n="stack.hint">Arraste para girar</span></span>
-      </div>
-
-      <p class="globe__info" id="globeInfo" aria-live="polite">&nbsp;</p>
-
-      <ul class="sr-only">
-        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React Native</li><li>UX/UI</li>
-        <li>Java</li><li>Kotlin</li><li>Python</li><li>C#</li><li>PHP</li>
-        <li>MySQL</li><li>SQLite</li><li>Estruturas de Dados</li><li>Modelagem</li>
-        <li>Git</li><li>Docker</li><li>Cloud Computing</li><li>POO</li><li>Arquitetura de Sistemas</li>
-      </ul>
     </div>
   </section>
 
@@ -353,6 +216,163 @@
     </div>
   </section>
 
+  <!-- ===== ABOUT ===== -->
+  <section class="section" id="about">
+    <div class="section__head" data-reveal>
+      <span class="eyebrow" data-i18n="about.eyebrow">// sobre</span>
+      <h2 data-i18n="about.title">De onde eu vim</h2>
+    </div>
+
+    <div class="about__grid">
+      <div class="about__text" data-reveal>
+        <p data-i18n="about.p1">
+          Sempre fui fascinado pela tecnologia e pelo impacto que ela pode causar na vida das pessoas. Essa curiosidade me levou a cursar o Técnico em Desenvolvimento de Sistemas na ETEC, onde dei meus primeiros passos no mundo da programação e construí uma base sólida em desenvolvimento de software.
+        </p>
+        <p data-i18n="about.p2">
+          Durante os estudos, desenvolvi conhecimento em lógica de programação, estruturas de dados, banco de dados, desenvolvimento web e programação orientada a objetos — trabalhando com HTML, CSS, JavaScript, PHP, MySQL, React Native e C#.
+        </p>
+        <p data-i18n="about.p3">
+          Hoje, sigo minha jornada como estudante de Desenvolvimento de Software na FATEC, explorando Java, Kotlin, Python, TypeScript, Docker e Git — além de arquitetura de sistemas, UX/UI, desenvolvimento mobile e computação em nuvem.
+        </p>
+        <p class="about__highlight" data-i18n="about.p4">
+          Sou apaixonado por aprender, resolver problemas e construir software que faça diferença de verdade.
+        </p>
+      </div>
+
+      <div class="about__cards" data-reveal>
+        <div class="stat-card">
+          <span class="stat-card__num">04</span>
+          <span class="stat-card__label" data-i18n="about.card1">Instituições de ensino</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__num">10+</span>
+          <span class="stat-card__label" data-i18n="about.card2">Tecnologias em uso</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__num">FS</span>
+          <span class="stat-card__label" data-i18n="about.card3">Full Stack em formação</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== JOURNEY ===== -->
+  <section class="section" id="journey">
+    <div class="section__head" data-reveal>
+      <span class="eyebrow" data-i18n="journey.eyebrow">// jornada</span>
+      <h2 data-i18n="journey.title">Minha trilha até aqui</h2>
+    </div>
+
+    <div class="timeline">
+      <svg class="timeline__line" viewBox="0 0 4 720" preserveAspectRatio="none">
+        <line x1="2" y1="0" x2="2" y2="720" />
+      </svg>
+
+      <!-- newest first -->
+      <div class="timeline__item" data-reveal>
+        <div class="timeline__node">01</div>
+        <div class="timeline__card">
+          <span class="timeline__tag timeline__tag--active" data-i18n="journey.item2.tag">Em andamento</span>
+          <h3 data-i18n="journey.item2.title">Desenvolvimento de Software Multiplataforma</h3>
+          <p class="timeline__org">FATEC São José dos Campos · <span data-i18n="journey.item2.year">Em andamento</span></p>
+          <p data-i18n="journey.item2.desc">Aprofundando engenharia de software, arquitetura de sistemas, UX/UI, mobile e cloud — com Java, Kotlin, Python, TypeScript, Docker e Git.</p>
+        </div>
+      </div>
+
+      <div class="timeline__item" data-reveal>
+        <div class="timeline__node">02</div>
+        <div class="timeline__card">
+          <span class="timeline__tag" data-i18n="journey.item1.tag">Concluído</span>
+          <h3 data-i18n="journey.item1.title">Técnico em Desenvolvimento de Sistemas</h3>
+          <p class="timeline__org">ETEC · <span data-i18n="journey.item1.year">2023</span></p>
+          <p data-i18n="journey.item1.desc">Primeiros passos na programação: lógica, estruturas de dados, banco de dados e desenvolvimento web e mobile com HTML, CSS, JS, PHP, MySQL, React Native e C#.</p>
+        </div>
+      </div>
+
+      <div class="timeline__item" data-reveal>
+        <div class="timeline__node">03</div>
+        <div class="timeline__card">
+          <span class="timeline__tag" data-i18n="journey.item3.tag">Concluído</span>
+          <h3 data-i18n="journey.item3.title">Análise e Desenvolvimento de Sistemas</h3>
+          <p class="timeline__org">UNIP · <span data-i18n="journey.item3.year">2020</span></p>
+          <p data-i18n="journey.item3.desc">Formação superior tecnológica com foco em análise de sistemas, aprofundando fundamentos de engenharia de software.</p>
+        </div>
+      </div>
+
+      <div class="timeline__item" data-reveal>
+        <div class="timeline__node">04</div>
+        <div class="timeline__card">
+          <span class="timeline__tag" data-i18n="journey.item0.tag">Concluído</span>
+          <h3 data-i18n="journey.item0.title">Inglês &amp; Informática</h3>
+          <p class="timeline__org">Microcamp · <span data-i18n="journey.item0.year">2018</span></p>
+          <p data-i18n="journey.item0.desc">Formação em inglês e informática que abriu caminho para a programação e para a fluência técnica em inglês.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LANGUAGES ===== -->
+  <section class="section" id="languages">
+    <div class="section__head" data-reveal>
+      <span class="eyebrow" data-i18n="languages.eyebrow">// idiomas</span>
+      <h2 data-i18n="languages.title">Idiomas</h2>
+    </div>
+
+    <div class="lang-grid">
+      <div class="lang-card" data-reveal>
+        <div class="lang-card__top">
+          <span class="lang-card__name">Português</span>
+          <span class="lang-card__level" data-i18n="languages.pt.level">Nativo</span>
+        </div>
+        <div class="lang-card__bar"><span style="width:100%"></span></div>
+      </div>
+
+      <div class="lang-card" data-reveal>
+        <div class="lang-card__top">
+          <span class="lang-card__name">English</span>
+          <span class="lang-card__level" data-i18n="languages.en.level">Avançado / Fluente</span>
+        </div>
+        <div class="lang-card__bar"><span style="width:92%"></span></div>
+        <div class="lang-card__cert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6.5v5c0 4.5 3.4 7.6 8 9 4.6-1.4 8-4.5 8-9v-5L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span data-i18n="languages.en.cert">Certificado TOEIC — pontuação geral 895</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STACK (signature layered visualization) ===== -->
+  <section class="section" id="stack">
+    <div class="section__head" data-reveal>
+      <span class="eyebrow" data-i18n="stack.eyebrow">// stack</span>
+      <h2 data-i18n="stack.title">Construído em camadas</h2>
+      <p class="section__sub" data-i18n="stack.subtitle">Como um sistema full stack: cada camada apoia a próxima.</p>
+    </div>
+
+    <div class="globe" id="techGlobe" data-reveal>
+      <div class="globe__legend" role="group" aria-label="Camadas da stack">
+        <button type="button" class="globe__chip" data-layer="4"><i></i><b>04</b><span data-i18n="stack.layer4">Interface &amp; Experiência</span></button>
+        <button type="button" class="globe__chip" data-layer="3"><i></i><b>03</b><span data-i18n="stack.layer3">Lógica &amp; Backend</span></button>
+        <button type="button" class="globe__chip" data-layer="2"><i></i><b>02</b><span data-i18n="stack.layer2">Dados</span></button>
+        <button type="button" class="globe__chip" data-layer="1"><i></i><b>01</b><span data-i18n="stack.layer1">Fundação &amp; Infra</span></button>
+      </div>
+
+      <div class="globe__stage">
+        <canvas class="globe__canvas" aria-label="Globo 3D interativo com as tecnologias que eu uso. Arraste para girar."></canvas>
+        <span class="globe__hint"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg><span data-i18n="stack.hint">Arraste para girar</span></span>
+      </div>
+
+      <p class="globe__info" id="globeInfo" aria-live="polite">&nbsp;</p>
+
+      <ul class="sr-only">
+        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React Native</li><li>UX/UI</li>
+        <li>Java</li><li>Kotlin</li><li>Python</li><li>C#</li><li>PHP</li>
+        <li>MySQL</li><li>SQLite</li><li>Estruturas de Dados</li><li>Modelagem</li>
+        <li>Git</li><li>Docker</li><li>Cloud Computing</li><li>POO</li><li>Arquitetura de Sistemas</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- ===== CONTACT ===== -->
   <section class="section section--contact" id="contact">
     <div class="contact-box" data-reveal>
@@ -375,69 +395,131 @@
 </main>
 
 
-<!-- ===== PROJECT MODAL ===== -->
-<div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-  <div class="modal" role="document">
-    <div class="modal__accent" aria-hidden="true"></div>
-    <div class="modal__header">
-      <div class="modal__header-text">
-        <span class="modal__tag" id="modalTag"></span>
-        <h2 class="modal__title" id="modalTitle"></h2>
+
+<!-- ===== PROJECT DETAIL (SPA) ===== -->
+<section class="project-page" id="projectPage" hidden>
+  <div class="project-page__inner">
+    <button type="button" class="project-page__back" id="projectBack">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      <span data-i18n="project.back">Voltar aos projetos</span>
+    </button>
+
+    <header class="project-page__header">
+      <span class="project-page__tag" id="pdTag"></span>
+      <h1 class="project-page__title" id="pdTitle"></h1>
+      <p class="project-page__lead" id="pdLead"></p>
+      <div class="project-page__meta">
+        <a class="btn btn--ghost project-page__github" id="pdGithub" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg>
+          <span data-i18n="modal.github">Ver no GitHub</span>
+        </a>
       </div>
-      <button type="button" class="modal__close" id="modalClose" aria-label="Fechar">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="modal__body">
-      <div class="modal__section">
-        <div class="modal__section-label" data-i18n="modal.participation">Participação</div>
-        <p id="modalParticipation"></p>
-      </div>
-      <div class="modal__section">
-        <div class="modal__section-label" data-i18n="modal.challenge">Desafio</div>
-        <p id="modalChallenge"></p>
-      </div>
-      <div class="modal__skill-panel modal__skill-panel--hard modal__skill-panel--full">
-        <div class="modal__skill-panel-head">
-          <span class="modal__skill-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          </span>
-          <div>
-            <div class="modal__section-label" data-i18n="modal.hardSkills">Hard Skills</div>
-            <p class="modal__skill-panel-hint" data-i18n="modal.hardHint">Competências técnicas consolidadas neste projeto</p>
-          </div>
+    </header>
+
+    <div class="project-page__stack">
+      <div class="pd-block">
+        <div class="pd-block__header">
+          <h2 class="pd-block__title" data-i18n="modal.participation">Participação</h2>
         </div>
-        <div class="globe globe--modal" id="modalGlobe">
-          <div class="globe__stage globe__stage--modal">
-            <canvas class="globe__canvas" aria-label="Globo com as tecnologias deste projeto. Arraste para girar."></canvas>
-          </div>
-          <span class="globe__hint globe__hint--modal"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg><span data-i18n="stack.hint">Arraste para girar</span></span>
-          <p class="globe__info globe__info--modal" id="modalGlobeInfo" aria-live="polite">&nbsp;</p>
+        <div class="pd-block__body">
+          <p id="pdParticipation"></p>
         </div>
-        <div class="modal__tech-points" id="modalHardPoints"></div>
       </div>
 
-      <div class="modal__skill-panel modal__skill-panel--soft modal__skill-panel--full">
-        <div class="modal__skill-panel-head">
-          <span class="modal__skill-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-          </span>
-          <div>
-            <div class="modal__section-label" data-i18n="modal.softSkills">Soft Skills</div>
-            <p class="modal__skill-panel-hint" data-i18n="modal.softHint">Como evoluí no aspecto comportamental</p>
-          </div>
+      <div class="pd-block">
+        <div class="pd-block__header">
+          <h2 class="pd-block__title" data-i18n="modal.challenge">Desafio</h2>
         </div>
-        <div class="modal__soft-list" id="modalSoftSkills"></div>
+        <div class="pd-block__body">
+          <p id="pdChallenge"></p>
+        </div>
+      </div>
+
+      <div class="pd-block">
+        <div class="pd-block__header">
+          <h2 class="pd-block__title" data-i18n="project.architecture">Arquitetura</h2>
+        </div>
+        <div class="pd-block__body">
+          <p id="pdArchitecture"></p>
+          <div class="arch-diagram" id="pdArchDiagram" aria-label="Diagrama de arquitetura"></div>
+        </div>
+      </div>
+
+      <div class="pd-block">
+        <div class="pd-block__header">
+          <h2 class="pd-block__title" data-i18n="project.database">Desenho do banco</h2>
+        </div>
+        <div class="pd-block__body">
+          <p id="pdDatabase"></p>
+          <div class="er-diagram" id="pdDbSchema" aria-label="Esquema do banco"></div>
+        </div>
+      </div>
+
+      <div class="pd-block">
+        <div class="pd-block__header">
+          <h2 class="pd-block__title" data-i18n="project.decisions">Decisões técnicas</h2>
+        </div>
+        <div class="pd-block__body">
+          <div id="pdDecisions" class="pd-decisions"></div>
+        </div>
+      </div>
+
+      <div class="pd-block">
+        <div class="pd-block__header">
+          <h2 class="pd-block__title" data-i18n="project.impact">Impacto</h2>
+        </div>
+        <div class="pd-block__body">
+          <p id="pdImpact"></p>
+        </div>
+      </div>
+
+      <div class="pd-block">
+        <div class="pd-block__header">
+          <h2 class="pd-block__title" data-i18n="project.screens">Telas</h2>
+        </div>
+        <div class="pd-block__body">
+          <div class="pd-screens" id="pdScreens"></div>
+        </div>
+      </div>
+
+      <div class="pd-block">
+        <div class="pd-block__header">
+          <h2 class="pd-block__title" data-i18n="project.code">Trechos de código</h2>
+        </div>
+        <div class="pd-block__body">
+          <div class="pd-code-grid" id="pdCodeSnippets"></div>
+        </div>
+      </div>
+
+      <div class="pd-block">
+        <div class="pd-block__header">
+          <h2 class="pd-block__title" data-i18n="modal.hardSkills">Hard Skills</h2>
+          <p class="pd-hint" data-i18n="modal.hardHint">Competências técnicas consolidadas neste projeto</p>
+        </div>
+        <div class="pd-block__body">
+          <div class="globe globe--modal" id="pdGlobe">
+            <div class="globe__stage globe__stage--modal">
+              <canvas class="globe__canvas" aria-label="Globo com as tecnologias deste projeto. Arraste para girar."></canvas>
+            </div>
+            <span class="globe__hint globe__hint--modal"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg><span data-i18n="stack.hint">Arraste para girar</span></span>
+            <p class="globe__info globe__info--modal" id="pdGlobeInfo" aria-live="polite">&nbsp;</p>
+          </div>
+          <div class="modal__tech-points" id="pdHardPoints"></div>
+        </div>
+      </div>
+
+      <div class="pd-block">
+        <div class="pd-block__header">
+          <h2 class="pd-block__title" data-i18n="modal.softSkills">Soft Skills</h2>
+          <p class="pd-hint" data-i18n="modal.softHint">Como evoluí no aspecto comportamental</p>
+        </div>
+        <div class="pd-block__body">
+          <div class="modal__soft-list" id="pdSoftSkills"></div>
+        </div>
       </div>
     </div>
-    <div class="modal__footer">
-      <a class="modal__link" id="modalGithub" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg>
-        <span data-i18n="modal.github">Ver no GitHub</span>
-      </a>
-    </div>
   </div>
-</div>
+</section>
 
 <footer class="footer">
   <p>&copy; <span id="year"></span> Lucas da Silva Alves — <span data-i18n="footer.text">construído com café e código.</span></p>

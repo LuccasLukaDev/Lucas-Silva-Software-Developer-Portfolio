@@ -18,7 +18,7 @@
   /* ---------------- LANGUAGE ---------------- */
   const langToggle = document.getElementById('langToggle');
   const langOpts = langToggle.querySelectorAll('.lang-toggle__opt');
-  let currentLang = localStorage.getItem('lang') || (navigator.language.startsWith('pt') ? 'pt' : 'en');
+  let currentLang = localStorage.getItem('lang') || ((navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en');
 
   function translateAll(){
     const dict = translations[currentLang] || translations.en;
@@ -81,7 +81,14 @@
     navLinks.classList.toggle('open');
   });
   navLinks.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => navLinks.classList.remove('open'));
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      // leave SPA project page when navigating to a section
+      if (location.hash.startsWith('#/project/')) {
+        history.pushState(null, '', a.getAttribute('href') || '#top');
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      }
+    });
   });
 
   /* ---------------- SCROLL REVEAL ---------------- */
