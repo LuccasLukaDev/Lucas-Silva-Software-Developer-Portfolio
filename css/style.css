@@ -1,4 +1,5 @@
-html{ overflow-x:hidden; max-width:100%; }
+/* overflow-x:clip (e não hidden) para não criar um scroll container — senão o position:sticky do cabeçalho para de funcionar */
+html{ overflow-x:hidden; overflow-x:clip; max-width:100%; }
 /* =========================================================
    DESIGN TOKENS
    ========================================================= */
@@ -51,6 +52,7 @@ body{
   -webkit-font-smoothing:antialiased;
   transition:background .4s ease, color .4s ease;
   overflow-x:hidden;
+  overflow-x:clip;
 }
 h1,h2,h3{
   font-family:var(--font-display);
@@ -256,7 +258,8 @@ html[data-theme="light"] .icon--moon{ display:block; }
    ========================================================= */
 .timeline{ position:relative; padding-left:2.6rem; }
 .timeline__line{
-  position:absolute; left:0; top:0; width:4px; height:100%; color:var(--border);
+  /* centralizada no eixo das bolinhas (2.6rem de largura -> centro em 1.3rem) */
+  position:absolute; left:calc(1.3rem - 2px); top:1.3rem; width:4px; height:calc(100% - 2.6rem - var(--tl-tail, 0px)); color:var(--border);
   stroke:currentColor; overflow:visible;
 }
 .timeline__line line{
@@ -1739,6 +1742,7 @@ body.project-open .nav{ position:sticky; }
 /* ===== HARD FIX: never horizontal page scroll ===== */
 html, body{
   overflow-x: hidden !important;
+  overflow-x: clip !important;
   max-width: 100vw !important;
 }
 *, *::before, *::after{
@@ -1889,3 +1893,4 @@ img, svg, video, canvas{
     padding-bottom:0 !important;
   }
 }
+

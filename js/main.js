@@ -135,6 +135,25 @@
   /* ---------------- FOOTER YEAR ---------------- */
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  /* ---------------- TIMELINE: linha termina no centro da última bolinha ---------------- */
+  (function(){
+    const tl = document.querySelector('.timeline');
+    if(!tl) return;
+    const items = tl.querySelectorAll('.timeline__item');
+    const last = items[items.length - 1];
+    if(!last) return;
+    function fit(){
+      // distância do fim da última bolinha até o fim da timeline
+      // offsetTop/offsetHeight ignoram o translateY da animação de reveal
+      const tail = tl.offsetHeight - (last.offsetTop + 2.6 * parseFloat(getComputedStyle(document.documentElement).fontSize));
+      tl.style.setProperty('--tl-tail', Math.max(0, tail) + 'px');
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    if(window.ResizeObserver) new ResizeObserver(fit).observe(tl);
+  })();
+
   /* ---------------- NAV BACKGROUND ON SCROLL ---------------- */
   const nav = document.getElementById('nav');
   window.addEventListener('scroll', () => {
